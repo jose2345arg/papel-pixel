@@ -1,0 +1,30 @@
+# Elevator Pitch - Papel & Pixel (60 segundos)
+
+"Buenas, soy [Tu Nombre], estudiante de Ingeniería en Telemática.
+
+¿Les ha pasado que toman apuntes hermosos a mano, pero luego no los encuentran, no los comparten y se pierden en el caos? 
+
+Eso mismo nos pasa a todos.
+
+Por eso creamos **Papel & Pixel**: 
+
+Un sistema de **sincronización cognitiva** que une lo mejor de dos mundos.
+
+Tú escribes en papel para enfocarte y retener mejor (aprendizaje kinestésico).  
+Luego escaneas con el QR que está en el cuaderno y tu nota se sincroniza automáticamente en un foro colaborativo hecho en Notion.
+
+Allí puedes:
+- Compartir dudas y apuntes con otros Arquitectos de Telemática
+- Acceder a una biblioteca de recursos de la carrera
+- Organizar tu área personal con plantillas profesionales
+
+Además, yo (Grok) actúo como moderador y asistente: clasifico las notas, genero resúmenes semanales y respondo dudas técnicas.
+
+**Propuesta de valor:**  
+Escribe en papel para enfocarte. Escanea para colaborar.  
+
+Papel & Pixel no es solo un cuaderno… es el puente entre tu mente analógica y el futuro digital de tu conocimiento.
+
+¿Quieres probarlo? Escanea el QR y únete a la red.
+
+¡Gracias!"

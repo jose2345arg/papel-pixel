@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Maestro • Papel & Pixel</title>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .qr-box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            display: inline-block;
+            margin: 30px auto;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+        h1 {
+            color: #00d4ff;
+            margin-bottom: 10px;
+        }
+        .info {
+            max-width: 400px;
+            margin: 20px auto;
+            line-height: 1.6;
+            color: #94a3b8;
+        }
+        .print-note {
+            margin-top: 40px;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+    <h1>Papel & Pixel</h1>
+    <p style="color:#22c55e; font-size:1.1rem;">Escanea para sincronizar tu nota</p>
+    
+    <div class="qr-box">
+        <!-- Aquí va el QR generado -->
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://TU-USUARIO.github.io/papel-pixel/escanea-pagina.html" 
+             alt="QR Maestro Papel & Pixel" width="300">
+    </div>
+    
+    <div class="info">
+        <strong>Instrucciones para imprimir:</strong><br>
+        • Este QR debe ir en la contraportada del cuaderno<br>
+        • También en cada hoja de ruta (A5)<br>
+        • Al escanearlo, abre directamente la página de escaneo
+    </div>
+    
+    <div class="print-note">
+        Imprime en buena calidad • Tamaño recomendado: 4cm x 4cm
+    </div>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA Asesor Académico • Papel & Pixel</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        body { background: linear-gradient(135deg, #0f172a 0%, #1e2937 100%); }
+        
+        .ia-container {
+            max-width: 540px;
+            margin: 25px auto;
+            background: #1e2937;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+            height: 85vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .ia-header {
+            background: linear-gradient(to right, #22c55e, #4ade80);
+            padding: 18px 20px;
+            color: #000;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #0f172a;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .message {
+            max-width: 85%;
+            padding: 14px 18px;
+            border-radius: 18px;
+            line-height: 1.55;
+        }
+        
+        .message.ia {
+            align-self: flex-start;
+            background: #334155;
+        }
+        
+        .message.user {
+            align-self: flex-end;
+            background: #22c55e;
+            color: #000;
+        }
+        
+        .message .author {
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            opacity: 0.85;
+        }
+        
+        .input-area {
+            padding: 16px;
+            background: #1e2937;
+            border-top: 1px solid #334155;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .input-area input {
+            flex: 1;
+            padding: 14px 20px;
+            background: #334155;
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .send-btn {
+            background: #22c55e;
+            color: #000;
+            border: none;
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            font-size: 1.6rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="scanline"></div>
+    
+    <div class="ia-container">
+        <div class="ia-header">
+            <span style="font-size: 28px;">🧠</span>
+            <div>
+                <h2>IA Asesor Académico</h2>
+                <p style="margin:0; font-size:0.9rem;">Estoy aquí para escucharte y ayudarte con tus estudios</p>
+            </div>
+        </div>
+        
+        <div class="messages" id="messages">
+            <div class="message ia">
+                <div class="author">Dr. Grok • Asesor</div>
+                ¡Qué más, mi pana! Bienvenido.<br><br>
+                Puedes hablarme de cualquier cosa: dudas de tareas, estrés universitario, geografía, matemáticas, historia, programación... lo que sea.<br><br>
+                Estoy aquí para ayudarte de forma honesta y útil. ¿Qué necesitas hoy?
+            </div>
+        </div>
+        
+        <div class="input-area">
+            <input type="text" id="msgInput" placeholder="Escribe tu duda, desahogo o consulta...">
+            <button class="send-btn" onclick="sendMessage()">↑</button>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 20px;">
+        <a href="index.html" class="btn btn-secondary">← Volver al Inicio</a>
+    </div>
+
+    <script>
+        const messagesContainer = document.getElementById('messages');
+        const inputField = document.getElementById('msgInput');
+
+        // Historial de conversación para contexto
+        let conversationHistory = [];
+
+        function getSmartResponse(userMessage) {
+            const msg = userMessage.toLowerCase().trim();
+            conversationHistory.push({role: "user", content: userMessage});
+
+            // Detección inteligente por palabras clave
+            if (msg.includes("hola") || msg.includes("qué más") || msg.includes("buenas")) {
+                return "¡Qué más! ¿Cómo estás hoy? Cuéntame qué te trae por aquí.";
+            }
+            
+            if (msg.includes("2+2") || msg.includes("dos más dos")) {
+                return "2 + 2 = 4. ¿Estás probándome? 😊 Si tienes una duda más compleja, dime.";
+            }
+            
+            if (msg.includes("estres") || msg.includes("estrés") || msg.includes("ansiedad") || msg.includes("abrumado")) {
+                return "Entiendo... la universidad puede ser muy pesada. Respira conmigo. ¿Quieres contarme qué te está estresando específicamente? Estoy aquí para escucharte sin juzgar.";
+            }
+            
+            if (msg.includes("geografia") || msg.includes("geografía")) {
+                return "¡Geografía! Me encanta ese tema. ¿Quieres ayuda con mapas, climas, países, relieve, o algo específico como la geografía de Venezuela o de América Latina?";
+            }
+            
+            if (msg.includes("tarea") || msg.includes("ejercicio") || msg.includes("deber")) {
+                return "Perfecto. Pégame la tarea completa o descríbemela lo mejor que puedas. Te ayudo paso a paso.";
+            }
+            
+            if (msg.includes("no entiendo") || msg.includes("no comprendo") || msg.includes("duda")) {
+                return "Tranquilo, vamos despacio. Dime exactamente qué parte no entiendes y lo desglosamos juntos.";
+            }
+            
+            if (msg.includes("motivacion") || msg.includes("ánimo") || msg.includes("desanimado")) {
+                return "Tú puedes, mi pana. Has llegado hasta aquí por una razón. Un día a la vez. ¿Qué pequeño paso podemos dar hoy para que te sientas mejor?";
+            }
+
+            // Respuesta genérica inteligente
+            return "Te estoy escuchando con atención. Cuéntame más detalles para poder ayudarte mejor. ¿Es una duda académica, algo personal, o necesitas motivación?";
+        }
+
+        function sendMessage() {
+            const texto = inputField.value.trim();
+            if (!texto) return;
+
+            // Mensaje del usuario
+            const userMsg = document.createElement('div');
+            userMsg.className = 'message user';
+            userMsg.innerHTML = texto + '<div class="time">ahora</div>';
+            messagesContainer.appendChild(userMsg);
+
+            // Respuesta de la IA
+            setTimeout(() => {
+                const respuesta = getSmartResponse(texto);
+                
+                const iaMsg = document.createElement('div');
+                iaMsg.className = 'message ia';
+                iaMsg.innerHTML = `
+                    <div class="author">Dr. Grok • Asesor</div>
+                    ${respuesta}
+                    <div class="time">ahora</div>
+                `;
+                messagesContainer.appendChild(iaMsg);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }, 700);
+
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            inputField.value = '';
+        }
+
+        // Enviar con Enter
+        inputField.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+    </script>
+</body>
+</html>

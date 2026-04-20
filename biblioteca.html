@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca • Papel & Pixel</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        body { background: linear-gradient(135deg, #f8f1e3 0%, #f5e8d3 100%); }
+        .notes-grid {
+            padding: 20px 25px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 16px;
+        }
+        .note-card {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        }
+        .note-date { font-size: 0.8rem; color: #888; }
+        .note-title { font-weight: 600; margin: 8px 0; color: #3f2a1e; }
+        .note-preview { font-size: 0.9rem; color: #555; line-height: 1.4; }
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <div class="scanline"></div>
+    
+    <div class="container" style="max-width: 560px;">
+        <h1 style="text-align: center; margin: 30px 0;">📚 Mi Biblioteca</h1>
+        
+        <div class="notes-grid" id="notesGrid"></div>
+        
+        <div style="text-align: center; margin: 40px 0;">
+            <a href="libreta-personal.html" class="btn btn-secondary">← Volver a Mi Libreta</a>
+        </div>
+    </div>
+
+    <script>
+        function cargarNotas() {
+            const grid = document.getElementById('notesGrid');
+            const notas = JSON.parse(localStorage.getItem('misNotas')) || [];
+            
+            grid.innerHTML = '';
+            
+            if (notas.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <h2>Aún no tienes notas guardadas</h2>
+                        <p>Ve a "Nueva Nota" y guarda tu primera nota.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            notas.forEach(nota => {
+                const card = document.createElement('div');
+                card.className = 'note-card';
+                card.innerHTML = `
+                    <div class="note-date">${nota.fecha}</div>
+                    <div class="note-title">${nota.titulo}</div>
+                    <div class="note-preview">${nota.preview}</div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+        
+        // Cargar notas al abrir la página
+        window.onload = cargarNotas;
+    </script>
+</body>
+</html>

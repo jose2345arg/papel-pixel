@@ -1,2 +1,0 @@
-# papel-pixel
-papel-pixel
